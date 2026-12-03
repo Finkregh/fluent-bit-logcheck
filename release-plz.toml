@@ -1,4 +1,11 @@
 [workspace]
+# This project is never published to crates.io (packages are released as git
+# tags + GitHub releases), so release-plz must derive the last released version
+# from the git tag instead of the registry. Without `git_only`, release-plz
+# reads `registry_package_exists = false` for a crate that isn't on crates.io,
+# `Diff::should_update_version()` stays false, and every run ends with
+# "the repository is already up-to-date" - i.e. no release PR is ever created.
+git_only = true
 changelog_update = true
 dependencies_update = false
 git_release_enable = true
