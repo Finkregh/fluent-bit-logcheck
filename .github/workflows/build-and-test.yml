@@ -397,8 +397,9 @@ jobs:
     name: Security Audit
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
-    premissions:
+    permissions:
       contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
 
