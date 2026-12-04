@@ -122,6 +122,8 @@ jobs:
     needs: release-plz-pr
     permissions:
       contents: write
+      # Needed to dispatch the Release workflow below.
+      actions: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -131,9 +133,22 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2
 
       - name: Run release-plz (release)
+        id: release-plz
         uses: release-plz/action@v0.5
         with:
           command: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+
+      # release-plz pushes the tag with GITHUB_TOKEN, and GitHub suppresses
+      # workflow runs for events triggered by that token, so release.yml
+      # (binaries + release assets) would never start on its own.
+      - name: Build release artifacts
+        if: steps.release-plz.outputs.releases_created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="v$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
+          echo "Dispatching Release workflow for $tag"
+          gh workflow run release.yml --ref "$tag"

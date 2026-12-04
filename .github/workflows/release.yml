@@ -4,6 +4,10 @@ on:
   push:
     tags:
       - "v*"
+  # release-plz creates the tag with GITHUB_TOKEN, and GitHub does not run
+  # workflows for events triggered by that token. The Release-plz workflow
+  # therefore dispatches this one explicitly for the tag it just released.
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
@@ -21,6 +25,9 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Create GitHub Release
+        # On workflow_dispatch the release already exists: release-plz
+        # created it before dispatching this workflow.
+        if: github.event_name == 'push'
         id: create_release
         uses: softprops/action-gh-release@v3
         with:
