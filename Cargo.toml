@@ -36,10 +36,6 @@ name = "logcheck-filter"
 path = "src/main.rs"
 
 [dependencies]
-# MessagePack support (for WASM filter)
-rmp = "0.8.12"
-rmpv = "1.0.2"
-
 # JSON support
 serde = { workspace = true }
 serde_json = "1.0"
@@ -66,14 +62,8 @@ grex = "1.4"
 # Timestamp generation for rule files
 chrono = "0.4"
 
-# CLI documentation generation
-clap-markdown = "0.1.4"
-clap_mangen = "0.3.0"
+# Shell completion generation
 clap_complete = "4.5"
-
-# Journald integration (pure Rust) - Linux only
-[target.'cfg(target_os = "linux")'.dependencies]
-journald-export-parser-rs = "0.1.0"
 
 [dev-dependencies]
 tempfile = "3.25"
