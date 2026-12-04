@@ -3,7 +3,13 @@ name: Documentation
 on:
   push:
     branches: [main]
-    paths: ["src/**", "Cargo.toml", "README.md", "build.rs", "xtask/**"]
+    paths:
+      - ".github/workflows/docs.yml"
+      - "src/**"
+      - "Cargo.toml"
+      - "README.md"
+      - "build.rs"
+      - "xtask/**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
