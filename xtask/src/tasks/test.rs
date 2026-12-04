@@ -208,7 +208,7 @@ pub fn coverage() -> Result<()> {
 
         println!("✅ Code coverage analysis completed");
         println!("   Reports available in target/coverage/");
-        return Ok(());
+        Ok(())
     } else {
         println!(
             "ℹ️ Non-Linux host detected ({}). Attempting cargo-llvm-cov fallback...",
@@ -236,7 +236,7 @@ pub fn coverage() -> Result<()> {
             println!("✅ llvm-cov coverage completed (LCOV only)");
             println!("   LCOV report at target/coverage/lcov.info");
             println!("   Note: Cobertura XML not generated on non-Linux hosts by xtask.");
-            return Ok(());
+            Ok(())
         } else {
             anyhow::bail!(
                 "cargo-tarpaulin supports Linux only. Run coverage on a Linux host or install cargo-llvm-cov for a local fallback.\n- Linux: cargo xtask coverage\n- macOS/Windows: cargo install cargo-llvm-cov && cargo xtask coverage"

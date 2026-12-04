@@ -15,7 +15,7 @@ pub fn prepare_release(version: &str) -> Result<()> {
     // Check git status
     println!("🔍 Checking git status...");
     let output = Command::new("git")
-        .args(&["status", "--porcelain"])
+        .args(["status", "--porcelain"])
         .output()?;
 
     if !output.stdout.is_empty() {
