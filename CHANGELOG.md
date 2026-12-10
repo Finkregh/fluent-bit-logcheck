@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.6](https://github.com/Finkregh/fluent-bit-logcheck/compare/v0.0.5...v0.0.6) - 2026-12-10
+
+### Other
+
+- Merge pull request #109 from Finkregh/renovate/serde_json-1.x-lockfile
+- *(renovate)* auto-merge
+- *(deps)* update danielpalme/reportgenerator-github-action action to v5.6.3
+
 ## [0.0.5](https://github.com/Finkregh/fluent-bit-logcheck/compare/v0.0.4...v0.0.5) - 2026-12-04
 
 ### Fixed
