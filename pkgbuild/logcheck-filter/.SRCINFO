@@ -1,6 +1,6 @@
 pkgbase = logcheck-filter
 	pkgdesc = CLI tool for filtering logs using logcheck rules
-	pkgver = 0.0.5
+	pkgver = 0.0.6
 	pkgrel = 1
 	url = https://github.com/Finkregh/fluent-bit-logcheck
 	arch = x86_64
