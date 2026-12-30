@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["app","pattern_list","preview","save_dialog"]};
