@@ -3,10 +3,11 @@
   "extends": [
     "config:recommended"
   ],
+  platformAutomerge": true,
   "packageRules": [
     {
       "matchPackageNames": ["*"],
-      "automerge": false
+      "automerge": true
     }
   ]
 }
