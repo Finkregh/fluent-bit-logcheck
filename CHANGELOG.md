@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.8](https://github.com/Finkregh/fluent-bit-logcheck/compare/v0.0.7...v0.0.8) - 2027-01-02
+
+### Other
+
+- *(deps)* update rust docker tag to v1.101.0
+- *(deps)* update danielpalme/reportgenerator-github-action action to v5.6.5
+- fix typo
+- Merge pull request #119 from Finkregh/renovate/thiserror-2.x-lockfile
+- Merge pull request #114 from Finkregh/renovate/chrono-0.x-lockfile
+- Merge pull request #122 from Finkregh/renovate/serde_json-1.x-lockfile
+- enable renovate automerge
+- *(deps)* update fluent/fluent-bit docker tag to v5.2.3
+- *(deps)* update rust crate chrono to v0.4.46
+
 ## [0.0.7](https://github.com/Finkregh/fluent-bit-logcheck/compare/v0.0.6...v0.0.7) - 2026-12-23
 
 ### Other
