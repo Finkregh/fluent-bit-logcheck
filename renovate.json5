@@ -3,7 +3,7 @@
   "extends": [
     "config:recommended"
   ],
-  platformAutomerge": true,
+  platformAutomerge: true,
   "packageRules": [
     {
       "matchPackageNames": ["*"],
