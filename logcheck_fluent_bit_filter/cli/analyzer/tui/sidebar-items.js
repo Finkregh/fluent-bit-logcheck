@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["run_analyzer"],"mod":["app","pattern_list","preview","save_dialog"]};
+window.SIDEBAR_ITEMS = {"mod":["app","pattern_list","preview","save_dialog"]};
